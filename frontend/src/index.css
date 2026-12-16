@@ -1,0 +1,12 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family:
+    -apple-system, BlinkMacSystemFont,
+    "Microsoft YaHei", "Segoe UI", sans-serif;
+  background: #f5f7fb;
+}

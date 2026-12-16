@@ -1,0 +1,55 @@
+.business-report {
+  background: #fff;
+  color: #344054;
+}
+
+.business-report-header {
+  padding-bottom: 23px;
+  border-bottom: 1px solid #e8ecf1;
+  margin-bottom: 8px;
+}
+
+.business-report-header h2 {
+  margin: 0 0 9px;
+  color: #182230;
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.business-report-header p {
+  margin: 0;
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+.business-report-section {
+  padding: 24px 0;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.business-report-section h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 650;
+  color: #243145;
+}
+
+.business-report-section p {
+  white-space: pre-line;
+  margin: 0;
+  font-size: 13px;
+  line-height: 2;
+  color: #475467;
+  overflow-wrap: anywhere;
+}
+
+.business-report-fallback {
+  white-space: pre-line;
+  line-height: 1.9;
+}
+
+.business-report-footer {
+  padding-top: 22px;
+  color: #98a2b3;
+  font-size: 11px;
+}

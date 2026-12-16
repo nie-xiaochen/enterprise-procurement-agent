@@ -1,0 +1,49 @@
+.purchase-ai-report {
+  margin: 20px 0;
+  padding: 22px;
+  background: #fafbfd;
+  border: 1px solid #e9edf3;
+  border-radius: 10px;
+  line-height: 1.8;
+  overflow-x: auto;
+}
+
+.purchase-ai-report h2,
+.purchase-ai-report h3 {
+  margin-top: 22px;
+  margin-bottom: 12px;
+  color: #1d2939;
+}
+
+.purchase-ai-report table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+.purchase-ai-report th,
+.purchase-ai-report td {
+  border: 1px solid #e4e7ec;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.purchase-ai-report th {
+  background: #f0f4fa;
+  font-weight: 600;
+}
+
+.purchase-ai-report p {
+  margin: 10px 0;
+}
+
+.purchase-ai-report ul,
+.purchase-ai-report ol {
+  padding-left: 24px;
+}
+
+.purchase-ai-report pre {
+  max-width: 100%;
+  overflow-x: auto;
+}

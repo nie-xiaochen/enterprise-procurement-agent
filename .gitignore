@@ -1,0 +1,53 @@
+# Secrets
+.env
+.env.*
+!.env.example
+!.env.business.example
+!.env.purchase_ai.example
+!.env.purchase_roles.example
+privatecredentials/*
+!privatecredentials/.gitkeep
+.streamlit/secrets.toml
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+coverage.xml
+build/
+dist/
+
+# Frontend
+node_modules/
+
+# Runtime data
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+/data/*
+!/data/AcmeTech_Employee_Handbook.pdf
+/chroma_db/
+logs/
+*.log
+backups/
+.langgraph_api/
+*_failure.png
+
+# Local development
+.vscode/
+.idea/
+.DS_Store
+.python-version
+.claude/worktrees/
+*.bak
+*.orig

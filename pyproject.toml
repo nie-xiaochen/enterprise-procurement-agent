@@ -1,0 +1,128 @@
+[project]
+name = "enterprise-procurement-agent"
+version = "0.1.0"
+description = "LangGraph-based procurement workflow and AI review service"
+readme = "README.md"
+authors = [{ name = "Joshua Carroll", email = "carroll.joshk@gmail.com" }]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Framework :: FastAPI",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+
+requires-python = ">=3.12,<3.15"
+
+dependencies = [
+    "aiosqlite >=0.22.1",
+    "docx2txt ~=0.8",
+    "duckduckgo-search>=8.1.1",
+    "fastapi ~=0.165.0",
+    "httpx ~=0.28.1",
+    "jiter ~=0.19.0",
+    "langchain ~=1.5.2",
+    "langchain-core ~=1.8.5",
+    "langchain-community ~=0.4.2",
+    "langchain-anthropic ~=1.7.13",
+    "langchain-aws ~=1.10.0",
+    "langchain-google-genai ~=4.4.2",
+    "langchain-google-vertexai>=3.3.0",
+    "langchain-groq ~=1.2.1",
+    "langchain-ollama ~=1.2.0",
+    "langchain-openai ~=1.8.5",
+    "langfuse ~=4.12",
+    "langgraph ~=1.2.24",
+    "langgraph-checkpoint-mongodb ~=0.5.1",
+    "langgraph-checkpoint-postgres~=3.2.1",
+    "langgraph-checkpoint-sqlite ~=3.1.0",
+    "langgraph-supervisor ~=0.0.31",
+    "langsmith ~=0.16.2",
+    "numexpr ~=2.14.1",
+    "numpy ~=2.5.0",
+    "onnxruntime ~= 1.32.0",
+    "pandas ~=3.1.1",
+    "psycopg[binary,pool] ~=3.3.9",
+    "pyarrow >=23.0.1",
+    "pydantic ~=2.14.4",
+    "pydantic-settings ~=2.16.3",
+    "pypdf>=6.14.2,<6.22.0",
+    "pyowm ~=3.5.0",
+    "python-dotenv ~=1.2.2",
+    "setuptools>=84.0,<84.3",
+    "streamlit ~=1.67.0",
+    "tiktoken >=0.13.0",
+    "uvicorn ~=0.55.0",
+    "langchain-mcp-adapters>=0.3.0",
+    "ddgs>=9.14.4",
+    "ag-ui-langgraph~=0.0.42",
+    "certifi>=2026.10.19",
+]
+
+[project.optional-dependencies]
+rag = ["langchain-chroma ~=1.2.0"]
+
+# Supply-chain cooldown: resolution only considers releases >=14 days old. Needs the
+# Use the pinned uv version to preserve the lockfile.
+[tool.uv]
+exclude-newer = "14 days"
+
+[dependency-groups]
+dev = [
+    "langgraph-cli[inmem]",
+    "pre-commit",
+    "pytest",
+    "pytest-cov",
+    "pytest-env",
+    "pytest-asyncio",
+    "ruff ~=0.15.21",
+    "pyrefly ~=1.5.0",
+    "pymarkdownlnt",
+]
+
+# Group for the minimal dependencies to run just the client and Streamlit app.
+# These are also installed in the default dependencies.
+# To install run: `uv sync --frozen --only-group client`
+client = [
+    "httpx~=0.28.1",
+    "pydantic ~=2.14.4",
+    "python-dotenv ~=1.2.2",
+    "streamlit~=1.67.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+extend-select = ["I", "U"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.pytest_env]
+OPENAI_API_KEY = "sk-fake-openai-key"
+
+[tool.pymarkdown]
+# Docs use long, unwrapped prose lines rather than hard-wrapping at a fixed
+# column, so line length isn't enforced.
+plugins.md013.enabled = false
+# Inline HTML (e.g. <img> with width=) is used intentionally in README.md.
+plugins.md033.enabled = false
+# Not every doc needs to start with a top-level heading.
+plugins.md041.enabled = false
+# Allow repeated heading text as long as it's not adjacent siblings.
+plugins.md024.siblings_only = true
+
+[tool.pyrefly]
+project-includes = ["src"]
+project-excludes = ["src/streamlit_app.py"]
+preset = "default"
+
+[tool.pyrefly.errors]
+# LangGraph's StateGraph(state_schema) generic bound rejects MessagesState
+# subclasses, so this fires on every agent's StateGraph(AgentState). It's a gap
+# in LangGraph's typing, not a real error, so disable it project-wide.
+bad-specialization = false

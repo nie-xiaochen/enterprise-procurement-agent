@@ -1,0 +1,230 @@
+/* Enterprise Agent · Professional SaaS Workbench */
+
+.ea-shell {
+  background: #f7f8fa;
+}
+
+/* 左侧导航 */
+.ea-sidebar.ant-layout-sider {
+  background: #17212f !important;
+  border-right: 1px solid #283545;
+}
+
+.ea-sidebar .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+}
+
+.ea-sidebar .ant-layout-sider-children > div:first-child {
+  padding: 30px 22px 26px !important;
+  font-size: 17px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.3px;
+  border-bottom: 1px solid #2b3747;
+  margin-bottom: 12px;
+}
+
+/* 菜单 */
+.ea-sidebar .ant-menu {
+  background: transparent !important;
+  border-inline-end: none !important;
+  padding: 4px 10px;
+}
+
+.ea-sidebar .ant-menu-item {
+  height: 43px !important;
+  line-height: 43px !important;
+  margin: 3px 0 !important;
+  width: 100% !important;
+  border-radius: 7px !important;
+  color: #aab7c9 !important;
+  font-size: 13px;
+}
+
+.ea-sidebar .ant-menu-item .anticon {
+  font-size: 16px;
+}
+
+.ea-sidebar .ant-menu-item:hover {
+  background: #253245 !important;
+  color: #fff !important;
+}
+
+.ea-sidebar .ant-menu-item-selected {
+  background: #303f54 !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+/* 顶部栏 */
+.ea-header.ant-layout-header {
+  height: 66px;
+  line-height: normal;
+  padding: 0 36px !important;
+  background: #fff !important;
+  border-bottom: 1px solid #e8ebef;
+  box-shadow: none;
+}
+
+.ea-header .ant-typography {
+  font-size: 13px;
+}
+
+/* 主内容区 */
+.ea-content.ant-layout-content {
+  padding: 34px 38px !important;
+  background: #f7f8fa;
+  min-width: 0;
+}
+
+.ea-content > h3.ant-typography {
+  font-size: 24px;
+  font-weight: 650;
+  color: #202b3a;
+  letter-spacing: -0.6px;
+  margin-bottom: 9px;
+}
+
+/* 卡片统一 */
+.ea-content .ant-card {
+  border: 1px solid #e6e9ee;
+  border-radius: 9px;
+  box-shadow: none;
+  background: #fff;
+}
+
+.ea-content .ant-card-head {
+  border-bottom: 1px solid #edf0f3;
+  min-height: 57px;
+  padding: 0 20px;
+}
+
+.ea-content .ant-card-head-title {
+  font-size: 14px;
+  color: #293548;
+  font-weight: 600;
+}
+
+.ea-content .ant-card-body {
+  padding: 22px;
+}
+
+/* 数据指标 */
+.ea-content .ant-statistic-title {
+  color: #8490a1;
+  font-size: 12px;
+  margin-bottom: 11px;
+}
+
+.ea-content .ant-statistic-content {
+  color: #182536;
+  font-size: 29px;
+  font-weight: 650;
+}
+
+/* 表格 */
+.ea-content .ant-table {
+  font-size: 13px;
+}
+
+.ea-content .ant-table-thead > tr > th {
+  background: #f8f9fb !important;
+  color: #667487;
+  font-size: 12px;
+  font-weight: 600;
+  border-bottom: 1px solid #e8ebef;
+  padding: 14px 16px;
+}
+
+.ea-content .ant-table-tbody > tr > td {
+  padding: 15px 16px;
+  border-bottom: 1px solid #f0f2f5;
+  color: #344054;
+}
+
+.ea-content .ant-table-tbody > tr:hover > td {
+  background: #fafbfd !important;
+}
+
+/* 按钮、状态标签、提示 */
+.ea-content .ant-btn-primary {
+  box-shadow: none;
+  font-weight: 550;
+}
+
+.ea-content .ant-tag {
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+.ea-content .ant-alert {
+  border-radius: 8px;
+}
+
+/* 小屏幕 */
+@media (max-width: 1100px) {
+  .ea-content.ant-layout-content {
+    padding: 24px !important;
+  }
+
+  .ea-header.ant-layout-header {
+    padding: 0 24px !important;
+  }
+}
+
+/* UI 2.1：工作台固定为浏览器可视高度 */
+.ea-shell.ant-layout {
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+
+/* 主布局不能被内容撑高 */
+.ea-shell > .ant-layout {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* 左侧导航独立固定 */
+.ea-shell .ea-sidebar.ant-layout-sider {
+  height: 100%;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+/* 顶部工具栏固定 */
+.ea-shell .ea-header.ant-layout-header {
+  flex: 0 0 66px;
+  height: 66px;
+  position: relative;
+  z-index: 2;
+}
+
+/* 只有主内容区域纵向滚动 */
+.ea-shell .ea-content.ant-layout-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+
+/* 统一内容滚动条 */
+.ea-content::-webkit-scrollbar {
+  width: 7px;
+}
+
+.ea-content::-webkit-scrollbar-thumb {
+  background: #cbd2dc;
+  border-radius: 5px;
+}
+
+.ea-content::-webkit-scrollbar-track {
+  background: transparent;
+}

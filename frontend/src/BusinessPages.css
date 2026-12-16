@@ -1,0 +1,312 @@
+/* 企业采购平台 - 分析与审计页面统一风格 */
+
+.ea-report-page,
+.ea-audit-page {
+  margin: 24px 0 0;
+  max-width: 1480px;
+}
+
+/* 页面卡片 */
+.ea-report-page > .ant-card,
+.ea-audit-page > .ant-card {
+  border: 1px solid #e6e9ee;
+  border-radius: 9px;
+  box-shadow: none;
+  background: #fff;
+}
+
+.ea-report-page .ant-card-head,
+.ea-audit-page .ant-card-head {
+  min-height: 62px;
+  padding: 0 24px;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.ea-report-page .ant-card-head-title,
+.ea-audit-page .ant-card-head-title {
+  color: #243145;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.ea-report-page .ant-card-body,
+.ea-audit-page .ant-card-body {
+  padding: 25px;
+}
+
+/* 表单与按钮 */
+.ea-report-page .ant-select-selector,
+.ea-audit-page .ant-select-selector {
+  border-color: #dfe5ed !important;
+  border-radius: 7px !important;
+  min-height: 42px;
+}
+
+.ea-report-page .ant-btn-primary,
+.ea-audit-page .ant-btn-primary {
+  background: #2563eb;
+  box-shadow: none;
+  border-radius: 7px;
+  font-weight: 550;
+  min-height: 39px;
+}
+
+.ea-report-page .ant-tag,
+.ea-audit-page .ant-tag {
+  border-radius: 5px;
+  padding: 2px 9px;
+  font-size: 11px;
+}
+
+/* AI 报告采用正式文档排版 */
+.ea-report-page .purchase-ai-report {
+  padding: 30px 34px;
+  margin: 24px 0;
+  border: 1px solid #e8ecf1;
+  background: #fff;
+  border-radius: 8px;
+  color: #344054;
+  font-size: 13px;
+  line-height: 1.9;
+  box-shadow: none;
+}
+
+.ea-report-page .purchase-ai-report h1,
+.ea-report-page .purchase-ai-report h2 {
+  color: #202b3a;
+  font-weight: 650;
+  letter-spacing: -0.3px;
+}
+
+.ea-report-page .purchase-ai-report h2 {
+  font-size: 19px;
+  margin: 12px 0 20px;
+}
+
+.ea-report-page .purchase-ai-report h3 {
+  color: #344054;
+  font-size: 15px;
+  font-weight: 650;
+  margin: 28px 0 13px;
+}
+
+.ea-report-page .purchase-ai-report p {
+  color: #475467;
+}
+
+.ea-report-page .purchase-ai-report strong {
+  color: #243145;
+}
+
+.ea-report-page .purchase-ai-report table {
+  width: 100%;
+  margin: 18px 0 24px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.ea-report-page .purchase-ai-report th {
+  background: #f8f9fb;
+  color: #667085;
+  font-weight: 600;
+  text-align: left;
+}
+
+.ea-report-page .purchase-ai-report th,
+.ea-report-page .purchase-ai-report td {
+  border: 1px solid #e8ecf1;
+  padding: 11px 14px;
+}
+
+.ea-report-page .purchase-ai-report hr {
+  border: none;
+  border-top: 1px solid #e9edf2;
+  margin: 25px 0;
+}
+
+.ea-report-page .purchase-ai-report ul,
+.ea-report-page .purchase-ai-report ol {
+  padding-left: 23px;
+}
+
+/* 审计表格 */
+.ea-audit-page .ant-table {
+  font-size: 12px;
+}
+
+.ea-audit-page .ant-table-thead > tr > th {
+  background: #f8f9fb !important;
+  color: #667085;
+  font-size: 12px;
+  font-weight: 600;
+  border-bottom: 1px solid #e8ecf1;
+  padding: 15px;
+}
+
+.ea-audit-page .ant-table-tbody > tr > td {
+  border-bottom: 1px solid #edf0f3;
+  color: #344054;
+  padding: 16px 15px;
+  vertical-align: top;
+}
+
+.ea-audit-page .ant-table-tbody > tr:hover > td {
+  background: #fafbfd !important;
+}
+
+.ea-audit-page pre {
+  padding: 10px 12px;
+  background: #f8f9fb;
+  border: 1px solid #edf0f3;
+  border-radius: 6px;
+  line-height: 1.7;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+/* 提示信息 */
+.ea-report-page .ant-alert,
+.ea-audit-page .ant-alert {
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+@media (max-width: 760px) {
+  .ea-report-page .ant-card-body,
+  .ea-audit-page .ant-card-body {
+    padding: 16px;
+  }
+
+  .ea-report-page .purchase-ai-report {
+    padding: 19px;
+  }
+}
+
+/* 正式业务报告：保留自然段落与换行 */
+.ea-report-page .purchase-ai-report p {
+  white-space: pre-line;
+  line-height: 1.85;
+  margin: 12px 0;
+}
+
+.ea-report-page .purchase-ai-report {
+  color: #344054;
+  font-size: 13px;
+}
+
+/* 采购分析报告：独立纵向滚动 */
+.ea-report-page .purchase-ai-report {
+  max-height: 60vh;
+  min-height: 320px;
+
+  overflow-y: auto;
+  overflow-x: auto;
+
+  /* 滚动到报告顶部或底部时，不继续带动外层网页 */
+  overscroll-behavior-y: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: #bcc6d3 #f5f7fa;
+  scrollbar-gutter: stable;
+
+  scroll-behavior: smooth;
+}
+
+/* 细滚动条 */
+.ea-report-page .purchase-ai-report::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.ea-report-page .purchase-ai-report::-webkit-scrollbar-track {
+  background: #f5f7fa;
+  border-radius: 4px;
+}
+
+.ea-report-page .purchase-ai-report::-webkit-scrollbar-thumb {
+  background: #bcc6d3;
+  border-radius: 4px;
+}
+
+.ea-report-page .purchase-ai-report::-webkit-scrollbar-thumb:hover {
+  background: #98a6b8;
+}
+
+/* 小屏幕适配 */
+@media (max-width: 760px) {
+  .ea-report-page .purchase-ai-report {
+    max-height: 55vh;
+    min-height: 260px;
+  }
+}
+
+/* 未生成报告时，正常展示任务选择表单 */
+.ea-report-page:not(.ea-report-ready) {
+  display: block;
+}
+
+.ea-report-page:not(.ea-report-ready) > .ant-card:first-child {
+  max-width: 900px;
+}
+
+/* 桌面端：左侧选择任务，右侧阅读报告 */
+@media (min-width: 1100px) {
+  .ea-report-page.ea-report-ready {
+    display: grid;
+    grid-template-columns: minmax(300px, 350px) minmax(0, 1fr);
+    gap: 18px;
+    align-items: stretch;
+    height: calc(100dvh - 215px);
+    min-height: 430px;
+    max-width: none;
+    margin-top: 18px;
+  }
+
+  .ea-report-ready > .ant-card {
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    margin-top: 0 !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ea-report-ready > .ant-card > .ant-card-body {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  /* 右侧报告卡片 */
+  .ea-report-ready > .ant-card:not(:first-child)
+  > .ant-card-body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* 报告只在自己的区域内滚动 */
+  .ea-report-ready .purchase-ai-report {
+    flex: 1 1 auto;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto;
+    overflow-x: auto;
+    overscroll-behavior-y: contain;
+    margin: 14px 0 !important;
+    padding: 18px 22px;
+  }
+
+  .ea-report-ready > .ant-card:first-child
+  > .ant-card-body {
+    overflow-y: auto;
+  }
+}
+
+/* 窄屏时仍使用上下布局，但报告独立滚动 */
+@media (max-width: 1099px) {
+  .ea-report-ready .purchase-ai-report {
+    max-height: 55dvh !important;
+    min-height: 250px;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+}
